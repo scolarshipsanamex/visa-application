@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>USA Visa Portal</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+    }
+
+    /* HEADER */
+    header {
+        background: #800000; /* maroon */
+        color: white;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+    }
+
+    header img {
+        width: 60px;
+        margin-right: 20px;
+        animation: wave 1.5s infinite;
+    }
+
+    @keyframes wave {
+        0% { transform: rotate(0deg); }
+        50% { transform: rotate(10deg); }
+        100% { transform: rotate(0deg); }
+    }
+
+    nav {
+        background: #0033cc; /* blue */
+        padding: 10px;
+    }
+
+    nav a {
+        color: white;
+        margin-right: 25px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        margin-bottom: 18px;
+    }
+
+    button {
+        background: #0033cc;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #002299;
+    }
+
+    .output-box {
+        background: white;
+        border-left: 5px solid maroon;
+        padding: 15px;
+        margin-top: 20px;
+    }
+
+    footer {
+        margin-top: 40px;
+        background: #222;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+</style>
+
+<script>
+function showPayment() {
+    alert("Pay 185$ to 0108458813 (Sample only).");
+    alert("Payment not Detected!");
+}
+
+function checkStatus() {
+    let code = document.getElementById("track").value;
+
+    if (code === "AK1026717") {
+        document.getElementById("result").innerHTML = `
+            <h3>Visa Status: PROCESSING</h3>
+            <p><b>Applicant:</b> Dennis Opore Morara</p>
+            <p><b>Tracking ID:</b> AK1026717</p>
+            <button onclick="showDetails()">More Details</button>
+        `;
+    } else {
+        document.getElementById("result").innerHTML = <p>Tracking number not found.</p>;
+    }
+}
+
+function showDetails() {
+    alert(
+        "Name: Dennis Morara Opore\n" +
+        "Country of Origin: Qatar\n" +
+        "Destination: USA\n" +
+        "Reason: Wedding\n" +
+        "Host Name: Olive Rafael Kirui\n" +
+        "Host Phone: ?+254758181785?"
+    );
+}
+
+function downloadVisa() {
+    alert("Visa not yet approved.");
+}
+</script>
+
+</head>
+
+<body>
+
+<header>
+    <img src="https://img.icons8.com/color/96/usa.png" alt="flag">
+    <h1>USA VISA APPLICATION PORTAL</h1>
+</header>
+
+<nav>
+    <a href="#apply">Apply Visa</a>
+    <a href="#check">Check Application</a>
+    <a href="#download">Download Visa</a>
+</nav>
+
+
+<!-- APPLY VISA -->
+<section class="container" id="apply">
+    <h2>Apply for Visa</h2>
+    <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="text" placeholder="Passport Number" required>
+        <input type="text" placeholder="Area of Residence" required>
+        <input type="text" placeholder="Reason of Travel" required>
+        <input type="text" placeholder="Phone Number" required>
+        <input type="text" placeholder="Host Name" required>
+        <input type="text" placeholder="Host Phone Number" required>
+        <input type="text" placeholder="Passport Number (Again)" required>
+        <input type="date" placeholder="Date of Travel" required>
+        <input type="text" placeholder="Expected Duration" required>
+
+        <button type="button" onclick="showPayment()">Submit Application</button>
+    </form>
+</section>
+
+
+
+<!-- CHECK VISA -->
+<section class="container" id="check">
+    <h2>Check Application Status</h2>
+    <input type="text" id="track" placeholder="Enter Tracking Number e.g. AK1026717">
+    <button onclick="checkStatus()">Check Status</button>
+
+    <div id="result" class="output-box"></div>
+</section>
+
+
+
+<!-- DOWNLOAD VISA -->
+<section class="container" id="download">
+    <h2>Download Visa</h2>
+    <button onclick="downloadVisa()">Download</button>
+</section>
+
+
+
+<footer>
+    <h3>About Us</h3>
+    <p>
+        This portal is generated for 
+        visa application systems work. It is  an official US Government website.
+    </p>
+    <p>© 2025 Learning Project</p>
+</footer>
+
+</body>
+</html>
